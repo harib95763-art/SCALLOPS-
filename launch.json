@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scallops Kuri Pvt Ltd | Children's Growth Plan</title>
+<meta name="description" content="Scallops Kuri Pvt Ltd – planning tools and investment services to help families build their children's financial future.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --navy:#0F172A; --navy-2:#1E293B; --emerald:#059669; --emerald-d:#047857;
+  --gold:#D97706; --gold-l:#FEF3C7; --bg:#F8FAFC; --white:#fff;
+  --text:#0F172A; --muted:#64748B; --line:#E2E8F0;
+  --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --shadow-lg:0 4px 8px rgba(15,23,42,.05),0 20px 40px rgba(15,23,42,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.section{padding:80px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:12px}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:var(--navy);margin-bottom:14px}
+.section-sub{color:var(--muted);max-width:620px;font-size:1.05rem}
+.center{text-align:center}.center .section-sub{margin:0 auto}
+
+/* ================= BUTTONS ================= */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--emerald);color:#fff;box-shadow:0 6px 18px rgba(5,150,105,.3)}
+.btn-primary:hover{background:var(--emerald-d);box-shadow:0 10px 24px rgba(5,150,105,.35)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(217,119,6,.3)}
+.btn-gold:hover{background:#B45309}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ================= HEADER ================= */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.header.scrolled{box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:42px;height:42px;flex-shrink:0}
+.brand-name{font-weight:800;font-size:1.02rem;color:var(--navy);line-height:1.1;letter-spacing:-.01em}
+.brand-name span{color:var(--gold)}
+.badges{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.badge{font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.badge-e{background:#D1FAE5;color:var(--emerald-d)}
+.badge-g{background:var(--gold-l);color:#92400E}
+.nav-links{display:none;list-style:none;gap:30px}
+.nav-links a{font-weight:600;font-size:.93rem;color:var(--navy-2);position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--emerald);transition:width .25s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{display:none}
+.menu-btn{background:none;border:0;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.menu-btn:hover{background:var(--bg)}
+.mobile-menu{display:none;flex-direction:column;padding:8px 20px 20px;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:14px;justify-content:center}
+
+/* ================= HERO ================= */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(5,150,105,.35),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(217,119,6,.25),transparent 60%),var(--navy);color:#fff;padding:72px 0 88px;overflow:hidden}
+.hero-grid{display:grid;gap:48px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:22px}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.2rem,6vw,3.7rem);line-height:1.08;margin-bottom:20px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#FBBF24}
+.hero p{color:#CBD5E1;font-size:1.1rem;max-width:540px;margin-bottom:32px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;max-width:480px}
+.hero-stats b{display:block;font-size:1.6rem;font-weight:800;color:#fff}
+.hero-stats span{font-size:.8rem;color:#94A3B8}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;backdrop-filter:blur(6px)}
+.hero-card h3{font-size:1rem;margin-bottom:4px}
+.hero-card .small{font-size:.82rem;color:#94A3B8;margin-bottom:22px}
+.milestone{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.milestone:last-child{border-bottom:0}
+.milestone .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-size:1.15rem}
+.milestone b{display:block;font-size:.95rem}
+.milestone span{font-size:.8rem;color:#94A3B8}
+.milestone .age{margin-left:auto;font-weight:700;font-size:.8rem;color:#FBBF24;white-space:nowrap}
+
+/* ================= SERVICES ================= */
+.grid-6{display:grid;gap:22px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.card:hover::before{transform:scaleX(1)}
+.card-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.card-num{position:absolute;top:22px;right:24px;font-family:'Fraunces',serif;font-size:2.2rem;color:var(--line);font-weight:700;line-height:1}
+.card h3{font-size:1.15rem;margin-bottom:8px;color:var(--navy)}
+.card p{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+.card ul{list-style:none;margin-bottom:20px}
+.card li{font-size:.86rem;padding:4px 0 4px 22px;position:relative;color:var(--navy-2)}
+.card li::before{content:'';position:absolute;left:0;top:10px;width:12px;height:7px;border-left:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(-45deg)}
+.card .link{margin-top:auto;font-weight:700;font-size:.88rem;color:var(--emerald);display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:0}
+.card .link:hover{gap:10px}
+.card .link{transition:gap .2s}
+.ic-e{background:#D1FAE5;color:var(--emerald-d)}.ic-g{background:var(--gold-l);color:#B45309}.ic-n{background:#E0E7FF;color:#3730A3}
+.reg-note{margin-top:28px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* ================= CALCULATOR ================= */
+.calc-wrap{display:grid;gap:28px;margin-top:44px}
+.calc-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.field{margin-bottom:30px}.field:last-child{margin-bottom:0}
+.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+.field-head label{font-weight:600;font-size:.95rem}
+.val-box{display:flex;align-items:center;background:#ECFDF5;border-radius:10px;padding:6px 12px;color:var(--emerald-d);font-weight:800}
+.val-box input{width:88px;border:0;background:transparent;text-align:right;font-weight:800;color:inherit;font-size:1rem}
+.val-box input:focus{outline:none}
+.val-box small{font-weight:700;margin-left:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(to right,var(--emerald) var(--p,50%),#E2E8F0 var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--emerald);box-shadow:0 2px 8px rgba(5,150,105,.4);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--emerald)}
+.range-lim{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:8px}
+.result-panel{background:var(--navy);color:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.result-panel::after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(5,150,105,.35),transparent 70%);top:-80px;right:-80px;pointer-events:none}
+.result-panel h3{font-size:.85rem;color:#94A3B8;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.corpus{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;color:#FBBF24;line-height:1.1;margin-bottom:24px;word-break:break-word}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);margin-bottom:22px}
+.bar .inv{background:#34D399;transition:width .4s}.bar .ret{background:#FBBF24;transition:width .4s}
+.res-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);font-size:.95rem}
+.res-row span{display:flex;align-items:center;gap:10px;color:#CBD5E1}
+.res-row i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.res-row b{font-size:1.1rem}
+.calc-note{font-size:.76rem;color:#94A3B8;margin-top:auto;padding-top:20px;line-height:1.5}
+
+/* ================= ABOUT ================= */
+.about-grid{display:grid;gap:40px;align-items:center}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.value{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);transition:transform .25s}
+.value:hover{transform:translateY(-4px)}
+.value b{display:block;margin:10px 0 4px;color:var(--navy)}
+.value p{font-size:.85rem;color:var(--muted)}
+.about-list{list-style:none;margin:22px 0 28px}
+.about-list li{padding:8px 0 8px 32px;position:relative;color:var(--navy-2)}
+.about-list li::before{content:'✓';position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:#D1FAE5;color:var(--emerald-d);font-size:.75rem;font-weight:800;display:grid;place-items:center}
+.office{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:.9rem}
+
+/* ================= CONTACT ================= */
+.contact-wrap{display:grid;gap:28px;margin-top:44px}
+.contact-info{background:linear-gradient(160deg,var(--emerald),#065F46);color:#fff;border-radius:20px;padding:32px}
+.contact-info h3{font-size:1.35rem;margin-bottom:8px}
+.contact-info>p{color:#D1FAE5;font-size:.93rem;margin-bottom:26px}
+.ci{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}
+.ci .ico{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;flex-shrink:0}
+.ci small{display:block;color:#A7F3D0;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ci b{font-weight:600;font-size:.95rem}
+.safety{margin-top:26px;background:rgba(15,23,42,.25);border-radius:12px;padding:16px;font-size:.82rem;color:#ECFDF5;line-height:1.55}
+.safety b{color:#FDE68A}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.form-grid{display:grid;gap:18px}
+.fg label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.fg label .req{color:#DC2626}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);transition:border-color .2s,box-shadow .2s,background .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px rgba(5,150,105,.12)}
+.fg textarea{resize:vertical;min-height:110px}
+.fg.invalid input,.fg.invalid select,.fg.invalid textarea{border-color:#DC2626;background:#FEF2F2}
+.err{display:none;color:#DC2626;font-size:.78rem;margin-top:5px;font-weight:500}
+.fg.invalid .err{display:block}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.83rem;color:var(--muted)}
+.consent input{margin-top:4px;accent-color:var(--emerald);width:16px;height:16px;flex-shrink:0}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+
+/* ================= MODAL ================= */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;z-index:100;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.show{opacity:1;visibility:visible}
+.modal-box{background:#fff;border-radius:24px;padding:40px 32px 32px;max-width:430px;width:100%;text-align:center;transform:scale(.9) translateY(20px);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.modal.show .modal-box{transform:none}
+.check{width:76px;height:76px;border-radius:50%;background:#D1FAE5;display:grid;place-items:center;margin:0 auto 20px}
+.check svg path{stroke-dasharray:40;stroke-dashoffset:40}
+.modal.show .check svg path{animation:draw .6s .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.modal-box h3{font-size:1.45rem;margin-bottom:8px;color:var(--navy)}
+.modal-box p{color:var(--muted);margin-bottom:8px;font-size:.95rem}
+.ref{display:inline-block;background:var(--bg);border:1px dashed var(--line);padding:6px 14px;border-radius:8px;font-weight:700;font-size:.85rem;margin:8px 0 22px;color:var(--navy)}
+
+/* ================= FOOTER ================= */
+footer{background:var(--navy);color:#94A3B8;padding:64px 0 0;font-size:.9rem}
+.foot-grid{display:grid;gap:36px;padding-bottom:40px}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{padding:5px 0}
+footer li a:hover,footer button.linklike:hover{color:#34D399}
+.foot-brand .brand-name{color:#fff}
+.foot-brand p{margin:14px 0 20px;max-width:320px}
+.socials{display:flex;gap:10px}
+.socials a{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;transition:background .2s,transform .2s;color:#CBD5E1}
+.socials a:hover{background:var(--emerald);color:#fff;transform:translateY(-3px)}
+.disclaimer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;font-size:.78rem;line-height:1.7}
+.disclaimer b{color:#FBBF24}
+.disclaimer p+p{margin-top:10px}
+.regs{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:#CBD5E1}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem}
+button.linklike{background:none;border:0;color:inherit;cursor:pointer;padding:0;font-size:inherit}
+.policy{max-width:640px;text-align:left;max-height:80vh;overflow:auto}
+.policy h3{text-align:left}
+.policy h5{margin:16px 0 4px;color:var(--navy)}
+.policy p{font-size:.88rem}
+
+/* ================= REVEAL ================= */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ================= RESPONSIVE ================= */
+@media (min-width:640px){
+  .grid-6{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .fg.full{grid-column:1/-1}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .nav-links{display:flex}.nav-cta{display:inline-flex}.menu-btn{display:none}.mobile-menu{display:none!important}
+  .hero{padding:100px 0 120px}
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .grid-6{grid-template-columns:repeat(3,1fr)}
+  .calc-wrap{grid-template-columns:1.2fr .8fr}
+  .about-grid{grid-template-columns:1fr 1fr;gap:64px}
+  .contact-wrap{grid-template-columns:.8fr 1.2fr}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}
+  .section{padding:100px 0}
+}
+@media (max-width:400px){.badges{display:none}.brand-name{font-size:.92rem}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="Scallops Kuri home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+        <rect width="48" height="48" rx="12" fill="url(#lg1)"/>
+        <path d="M24 36 L12 18 Q24 8 36 18 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 36 L18 15 M24 36 V12 M24 36 L30 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M10 38 Q24 30 38 38" stroke="#FBBF24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">SCALLOPS <span>KURI</span> PVT LTD</div>
+        <div class="badges"><span class="badge badge-e">Children Growth Plan</span><span class="badge badge-g">Future Income Benefit Membership</span></div>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#calculator">Calculator</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary">Get Started</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag"><i></i> Building a Brighter Tomorrow</span>
+      <h1>Plan today for your child's <em>tomorrow</em>, and grow your own business along the way.</h1>
+      <p>Scallops Kuri helps Bangalore families plan for school fees, higher education and first ventures, with plain-language guidance and investment services under one roof.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-gold">Explore 6 Pillars
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost" data-plan="Children Investment Plan">Open Account</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><span>Service pillars</span></div>
+        <div><b>0–16+</b><span>Age groups covered</span></div>
+        <div><b>25 yr</b><span>Planning horizon</span></div>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Milestones">
+      <h3>Your child's money milestones</h3>
+      <p class="small">What families most often plan for</p>
+      <div class="milestone"><div class="dot" style="background:rgba(52,211,153,.18)">🎒</div><div><b>School years</b><span>Fees, uniforms, books</span></div><div class="age">Age 3–17</div></div>
+      <div class="milestone"><div class="dot" style="background:rgba(251,191,36,.18)">🎓</div><div><b>Higher education</b><span>College & coaching</span></div><div class="age">Age 17–22</div></div>
+      <div class="milestone"><div class="dot" style="background:rgba(129,140,248,.18)">🚀</div><div><b>First venture</b><span>Start-up seed capital</span></div><div class="age">Age 21+</div></div>
+      <div class="milestone"><div class="dot" style="background:rgba(244,114,182,.18)">💍</div><div><b>Life events</b><span>Marriage, first home</span></div><div class="age">Age 25+</div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">What we offer</span>
+      <h2 class="section-title">Six pillars of financial growth</h2>
+      <p class="section-sub">From your child's first savings goal to your own portfolio, pick the pillar that fits where your family is today.</p>
+    </div>
+    <div class="grid-6" id="serviceGrid"></div>
+    <p class="reg-note reveal">Brokerage, mutual-fund and derivatives services are offered only through registered intermediaries. Registration details are listed in the footer.</p>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="section" id="calculator" style="background:#fff">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Plan with numbers</span>
+      <h2 class="section-title">Growth calculator</h2>
+      <p class="section-sub">See how a regular monthly investment could grow over time. Move the sliders or type in a value.</p>
+    </div>
+    <div class="calc-wrap reveal">
+      <div class="calc-panel">
+        <div class="field">
+          <div class="field-head"><label for="amt">Monthly investment</label>
+            <div class="val-box">₹<input type="number" id="amtN" min="500" max="100000" step="500" aria-label="Monthly investment amount"></div></div>
+          <input type="range" id="amt" min="500" max="100000" step="500" value="5000">
+          <div class="range-lim"><span>₹500</span><span>₹1,00,000</span></div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="yrs">Investment horizon</label>
+            <div class="val-box"><input type="number" id="yrsN" min="1" max="25" step="1" aria-label="Years" style="width:44px"><small>Yrs</small></div></div>
+          <input type="range" id="yrs" min="1" max="25" step="1" value="10">
+          <div class="range-lim"><span>1 yr</span><span>25 yrs</span></div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="rate">Expected annual growth rate</label>
+            <div class="val-box"><input type="number" id="rateN" min="1" max="20" step="0.5" aria-label="Annual growth rate" style="width:52px"><small>%</small></div></div>
+          <input type="range" id="rate" min="1" max="20" step="0.5" value="10">
+          <div class="range-lim"><span>1%</span><span>20%</span></div>
+        </div>
+      </div>
+      <div class="result-panel" aria-live="polite">
+        <h3>Estimated future corpus</h3>
+        <div class="corpus" id="rTotal">₹0</div>
+        <div class="bar"><div class="inv" id="barInv"></div><div class="ret" id="barRet"></div></div>
+        <div class="res-row"><span><i style="background:#34D399"></i>Total capital invested</span><b id="rInv">₹0</b></div>
+        <div class="res-row"><span><i style="background:#FBBF24"></i>Estimated returns</span><b id="rRet">₹0</b></div>
+        <div class="res-row"><span><i style="background:transparent;border:2px solid #fff"></i>Wealth multiple</span><b id="rMul">0x</b></div>
+        <p class="calc-note">Illustration only. Assumes monthly contributions at the start of each month, compounded monthly at a constant rate. Real returns vary, can be negative, and are not guaranteed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="eyebrow">About us</span>
+      <h2 class="section-title">A Bangalore company built around families</h2>
+      <p class="section-sub">Scallops Kuri Pvt Ltd works with parents across Bangalore Rural and Urban to turn big goals (education, a first business, a secure future) into simple, regular steps.</p>
+      <ul class="about-list">
+        <li>Plain-language plans with every charge written down</li>
+        <li>Written agreement and official receipt for every payment</li>
+        <li>Plans for every age, from newborns to adults</li>
+        <li>Branch & collection-point partner network across Bangalore</li>
+      </ul>
+      <div class="office">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><b>Registered office</b><br>No. 1723/D, 1st Floor, KB Complex, MKK Road, Rajajinagar D Block, Bangalore – 560010, Karnataka</div>
+      </div>
+    </div>
+    <div class="values reveal">
+      <div class="value"><span style="font-size:1.6rem">🛡️</span><b>Transparent</b><p>Every plan comes with a written terms document before you pay.</p></div>
+      <div class="value"><span style="font-size:1.6rem">👨‍👩‍👧</span><b>Family-first</b><p>Plans designed around real milestones, not jargon.</p></div>
+      <div class="value"><span style="font-size:1.6rem">📍</span><b>Local</b><p>Visit us in Rajajinagar or at a partner branch near you.</p></div>
+      <div class="value"><span style="font-size:1.6rem">🤝</span><b>Partner network</b><p>Open a branch or collection point with us. Ask our team for details.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact" style="background:#fff">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Get started</span>
+      <h2 class="section-title">Talk to a family planning advisor</h2>
+      <p class="section-sub">Share a few details and our team will call you back within one working day.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <h3>Reach us directly</h3>
+        <p>Monday to Saturday, 9:30 AM – 6:30 PM</p>
+        <div class="ci"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Landline</small><b><a href="tel:+918035698317">080-3569 8317</a></b></div></div>
+        <div class="ci"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><small>Mobile / WhatsApp</small><b><a href="tel:+917090579855">+91 70905 79855</a></b></div></div>
+        <div class="ci"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><small>Website</small><b>www.scallopskuri.com</b></div></div>
+        <div class="safety"><b>Stay safe:</b> Pay only after you have signed a written agreement and received the plan terms. Always ask for an official receipt. Our staff will never ask for your OTP, UPI PIN or card details.</div>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <div class="form-grid">
+          <div class="fg"><label for="fName">Full name <span class="req">*</span></label><input id="fName" name="name" autocomplete="name" placeholder="e.g. Ravi Kumar"><div class="err">Please enter your full name (at least 3 letters).</div></div>
+          <div class="fg"><label for="fEmail">Email <span class="req">*</span></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please enter a valid email address.</div></div>
+          <div class="fg"><label for="fPhone">Phone number <span class="req">*</span></label><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="14"><div class="err">Enter a valid 10-digit Indian mobile number.</div></div>
+          <div class="fg"><label for="fAge">Child's age <span class="req">*</span></label><input id="fAge" name="age" type="number" min="0" max="25" placeholder="0 – 25 years"><div class="err">Enter an age between 0 and 25.</div></div>
+          <div class="fg full"><label for="fPlan">Preferred plan <span class="req">*</span></label>
+            <select id="fPlan" name="plan"><option value="">Select a service pillar</option></select><div class="err">Please choose a plan.</div></div>
+          <div class="fg full"><label for="fMsg">Message</label><textarea id="fMsg" name="message" maxlength="500" placeholder="Tell us about your goals (optional)"></textarea><div class="err">Message must be under 500 characters.</div></div>
+          <div class="fg full"><label class="consent"><input type="checkbox" id="fConsent"> I agree to be contacted by Scallops Kuri by phone, SMS or WhatsApp about my enquiry, and I accept the Privacy Policy.</label><div class="err">Please accept to continue.</div></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Request a callback
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-name">SCALLOPS <span>KURI</span> PRIVATE LIMITED</div>
+        <p>Helping families plan for their children's education, ventures and future, one steady step at a time.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v1.7c.6-1 2-2 4-2 4 0 4 2.7 4 6V21h-4v-5.5c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H10z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8a11 11 0 0 1-4.3-3.8 5 5 0 0 1-1-2.6c0-1.3.7-1.9.9-2.1.3-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.8 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Quick links</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#calculator">Calculator</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul id="footServices"></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li>080-3569 8317</li><li>+91 70905 79855</li><li>www.scallopskuri.com</li>
+        <li style="margin-top:6px">No. 1723/D, 1st Floor, KB Complex, MKK Road, Rajajinagar D Block, Bangalore – 560010</li></ul></div>
+    </div>
+
+    <div class="disclaimer">
+      <p><b>Risk disclaimer:</b> Investments in securities markets, mutual funds and equity funds are subject to market risks; read all scheme-related documents carefully before investing. Past performance does not indicate future results. Futures & options and hedging strategies involve substantial risk and are not suitable for every investor. Business funding and revenue-sharing opportunities can result in partial or total loss of capital. Figures from the growth calculator are illustrations based on assumed rates, not promises or guaranteed returns.</p>
+      <p>No product on this website offers a guaranteed or assured return unless expressly stated in a regulator-approved offer document. Do not pay any amount without a signed agreement and an official receipt.</p>
+      <div class="regs">
+        <span>CIN: <em>[to be added]</em></span>
+        <span>SEBI Reg. No.: <em>[to be added]</em></span>
+        <span>AMFI ARN: <em>[to be added]</em></span>
+        <span>Chit Funds Act Reg. (Karnataka): <em>[to be added]</em></span>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Scallops Kuri Private Limited. All rights reserved.</span>
+      <span><button class="linklike" data-open="privacy">Privacy Policy</button> · <button class="linklike" data-open="privacy">Terms of Use</button> · <a href="#contact">Grievance Redressal</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <div class="check"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="mTitle">Thank you, <span id="mName"></span>!</h3>
+    <p>Your enquiry for <b id="mPlan"></b> has been received. Our advisor will call you within one working day.</p>
+    <div class="ref">Reference: <span id="mRef"></span></div><br>
+    <button class="btn btn-primary" data-close>Done</button>
+  </div>
+</div>
+
+<div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="modal-box policy">
+    <h3 id="pTitle">Privacy Policy</h3>
+    <h5>What we collect</h5><p>Your name, email, phone number, child's age, preferred plan and any message you choose to send.</p>
+    <h5>How we use it</h5><p>Only to respond to your enquiry and explain our plans. We do not sell or rent your data.</p>
+    <h5>Retention</h5><p>Enquiry data is kept for up to 24 months, or until you ask us to delete it.</p>
+    <h5>Your rights</h5><p>You can request access, correction or deletion of your data by calling 080-3569 8317, in line with the Digital Personal Data Protection Act, 2023.</p>
+    <br><button class="btn btn-primary" data-close>Close</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- DATA ---------- */
+  const ICONS = {
+    child:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+    rocket:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>',
+    kitchen:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V21H6z"/><path d="M6 17h12"/></svg>',
+    chart:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg>',
+    shield:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h1"/></svg>',
+    pie:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>'
+  };
+  const SERVICES = [
+    {t:'Children Investment Plan', ic:'child', c:'ic-e', d:'Milestone-based saving for your child, from school fees to a higher-education corpus.',
+      p:['Goal-based plans for ages 0 to 16+','Education and milestone corpus planning','Yearly progress statements']},
+    {t:'Business Start-up Funding', ic:'rocket', c:'ic-g', d:'Seed funding and venture support for young entrepreneurs ready to launch.',
+      p:['Business plan review & mentoring','Seed-stage funding connections','Compliance & registration help']},
+    {t:'Cloud Kitchen Opportunities', ic:'kitchen', c:'ic-n', d:'Revenue-sharing partnerships in the fast-growing food-tech and delivery space.',
+      p:['Brand & delivery-platform tie-ups','Transparent revenue-share reports','Site and kitchen set-up support']},
+    {t:'Mutual Fund & Stock Brokerage', ic:'chart', c:'ic-e', d:'Direct equity accounts and portfolio management through registered partners.',
+      p:['Demat & trading account opening','SIP & lump-sum mutual funds','Periodic portfolio reviews']},
+    {t:'Nifty / Bank Nifty Hedging', ic:'shield', c:'ic-g', d:'Index investing and options-based risk management for experienced investors.',
+      p:['Protective put & collar strategies','Index exposure management','Risk education before you trade']},
+    {t:'Equity Funds', ic:'pie', c:'ic-n', d:'Long-term multi-cap funds aimed at growth over a 5+ year horizon.',
+      p:['Multi-cap & flexi-cap selection','Goal-linked SIP planning','Tax-efficient (ELSS) options']}
+  ];
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+
+  /* ---------- RENDER SERVICES ---------- */
+  const grid = $('#serviceGrid'), sel = $('#fPlan'), fs = $('#footServices');
+  SERVICES.forEach((s, i) => {
+    const el = document.createElement('article');
+    el.className = 'card reveal';
+    el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    el.innerHTML = `<span class="card-num">0${i+1}</span>
+      <div class="card-icon ${s.c}">${ICONS[s.ic]}</div>
+      <h3>${s.t}</h3><p>${s.d}</p>
+      <ul>${s.p.map(x => `<li>${x}</li>`).join('')}</ul>
+      <button class="link" data-plan="${s.t}">Enquire now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+    grid.appendChild(el);
+    sel.add(new Option(s.t, s.t));
+    fs.insertAdjacentHTML('beforeend', `<li><a href="#services">${s.t}</a></li>`);
+  });
+
+  // Preselect plan from any "Enquire"/"Open Account" button
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-plan]');
+    if (!b) return;
+    sel.value = b.dataset.plan;
+    if (b.tagName === 'BUTTON') $('#contact').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => $('#fName').focus({preventScroll:true}), 600);
+  });
+
+  /* ---------- HEADER / NAV ---------- */
+  const header = $('#header'), menuBtn = $('#menuBtn'), mm = $('#mobileMenu');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+  menuBtn.addEventListener('click', () => {
+    const open = mm.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mm.addEventListener('click', e => { if (e.target.tagName === 'A') { mm.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+  // Active link on scroll
+  const links = $$('#navLinks a');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const rev = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); } });
+  }, {threshold:.12});
+  $$('.reveal').forEach(el => rev.observe(el));
+
+  /* ---------- CALCULATOR ---------- */
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const compact = n => n >= 1e7 ? '₹' + (n/1e7).toFixed(2) + ' Cr' : n >= 1e5 ? '₹' + (n/1e5).toFixed(2) + ' L' : inr(n);
+  const pairs = [['amt','amtN'],['yrs','yrsN'],['rate','rateN']].map(([r,n]) => [$('#'+r), $('#'+n)]);
+
+  function paint(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+
+  function calc(){
+    const P = +pairs[0][0].value, years = +pairs[1][0].value, annual = +pairs[2][0].value;
+    const n = years * 12, i = annual / 100 / 12;
+    // Future value of an annuity-due (monthly SIP at start of month)
+    const fv = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    const invested = P * n, ret = fv - invested;
+    $('#rTotal').textContent = inr(fv);
+    $('#rTotal').title = compact(fv);
+    $('#rInv').textContent = inr(invested);
+    $('#rRet').textContent = inr(ret);
+    $('#rMul').textContent = (fv / invested).toFixed(2) + 'x';
+    $('#barInv').style.width = (invested / fv * 100) + '%';
+    $('#barRet').style.width = (ret / fv * 100) + '%';
+  }
+
+  pairs.forEach(([range, num]) => {
+    num.value = range.value; paint(range);
+    range.addEventListener('input', () => { num.value = range.value; paint(range); calc(); });
+    num.addEventListener('input', () => {
+      if (num.value === '') return;
+      const v = Math.min(+range.max, Math.max(+range.min, +num.value));
+      range.value = v; paint(range); calc();
+    });
+    num.addEventListener('blur', () => { num.value = range.value; });
+  });
+  calc();
+
+  /* ---------- FORM VALIDATION ---------- */
+  const form = $('#leadForm');
+  const rules = {
+    fName:  v => /^[A-Za-z][A-Za-z .'-]{2,59}$/.test(v.trim()),
+    fEmail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    fPhone: v => /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g,'').replace(/^(\+91|91|0)/,'')),
+    fAge:   v => v !== '' && Number.isInteger(+v) && +v >= 0 && +v <= 25,
+    fPlan:  v => v !== '',
+    fMsg:   v => v.length <= 500,
+    fConsent: (_, el) => el.checked
+  };
+  function check(id){
+    const el = $('#'+id), ok = rules[id](el.value, el);
+    el.closest('.fg').classList.toggle('invalid', !ok);
+    el.setAttribute('aria-invalid', !ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(id => {
+    const el = $('#'+id);
+    const ev = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur';
+    el.addEventListener(ev, () => check(id));
+    el.addEventListener('input', () => { if (el.closest('.fg').classList.contains('invalid')) check(id); });
+  });
+  $('#fPhone').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+\s-]/g,''); });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const results = Object.keys(rules).map(check);
+    if (results.includes(false)) {
+      const first = form.querySelector('.invalid input, .invalid select, .invalid textarea');
+      first && first.focus();
+      return;
+    }
+    $('#mName').textContent = $('#fName').value.trim().split(' ')[0];
+    $('#mPlan').textContent = $('#fPlan').value;
+    $('#mRef').textContent = 'SK-' + Date.now().toString(36).toUpperCase().slice(-6);
+    openModal('successModal');
+    form.reset();
+  });
+
+  /* ---------- MODALS ---------- */
+  let lastFocus = null;
+  function openModal(id){
+    lastFocus = document.activeElement;
+    const m = $('#'+id); m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => m.querySelector('[data-close]').focus(), 50);
+  }
+  function closeModal(m){
+    m.classList.remove('show'); document.body.style.overflow = '';
+    lastFocus && lastFocus.focus();
+  }
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.open)));
+  $$('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('.modal.show'); m && closeModal(m); } });
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
